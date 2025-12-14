@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF Investor Hub - Complete Guide to Passive Wealth Building</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+/* =================================
+   CSS Variables & Root Styles
+   ================================= */
+:root {
+    /* Modern Color Palette - Slate Blue & Gray */
+    --primary-dark: #1e293b;
+    --primary-navy: #334155;
+    --accent-blue: #64748b;
+    --accent-blue-light: #94a3b8;
+    --accent-purple: #475569;
+    --accent-cyan: #64748b;
+    --accent-teal: #3498db;
+    --accent-gold: #d4af37;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-light: #94a3b8;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-accent: #f1f5f9;
+    --border-color: #e2e8f0;
+    --success: #10b981;
+    --gradient-primary: linear-gradient(135deg, #475569 0%, #64748b 100%);
+    --gradient-secondary: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+    --gradient-accent: linear-gradient(135deg, #334155 0%, #475569 100%);
+    
+    /* Typography */
+    --font-display: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    
+    /* Spacing */
+    --section-padding: 6rem 0;
+    --container-padding: 0 2rem;
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.04);
+    --shadow-md: 0 8px 24px rgba(30, 41, 59, 0.08);
+    --shadow-lg: 0 16px 48px rgba(30, 41, 59, 0.12);
+    --shadow-xl: 0 24px 64px rgba(30, 41, 59, 0.16);
+}
+
+/* =================================
+   Base Styles & Typography
+   ================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    font-size: 17px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+    color: var(--primary-dark);
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700; }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; }
+h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; }
+h4 { font-size: 1.5rem; font-weight: 600; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =================================
+   Container & Layout
+   ================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--container-padding);
+}
+
+/* =================================
+   Navigation
+   ================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow-md);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: -0.02em;
+    position: relative;
+}
+
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+    align-items: center;
+}
+
+.nav-menu a {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding: 0.5rem 0;
+    transition: var(--transition-smooth);
+}
+
+.nav-menu a:hover {
+    color: var(--accent-blue);
+}
+
+.nav-menu a.active {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.nav-menu a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 100%;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: transform 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-menu a:hover::before,
+.nav-menu a.active::before {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--primary-dark);
+    border-radius: 3px;
+    transition: var(--transition-smooth);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* =================================
+   Hero Section
+   ================================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 8rem 2rem 4rem;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.geometric-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    filter: blur(60px);
+}
+
+.shape-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--gradient-primary);
+    top: -200px;
+    right: -100px;
+    animation: float 20s ease-in-out infinite;
+}
+
+.shape-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--gradient-secondary);
+    bottom: -150px;
+    left: -150px;
+    animation: float 25s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+    width: 400px;
+    height: 400px;
+    background: var(--gradient-accent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float 30s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hero-title {
+    margin-bottom: 1.5rem;
+}
+
+.hero-main {
+    display: block;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.hero-description {
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.125rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--primary-dark);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    transform: translateY(-3px);
+}
+
+/* =================================
+   Section Styles
+   ================================= */
+.section {
+    padding: var(--section-padding);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.section-label {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: var(--bg-accent);
+    color: var(--accent-blue);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.section-title {
+    margin-bottom: 1rem;
+}
+
+.section-description {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.page-header {
+    padding: 10rem 0 4rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    text-align: center;
+}
+
+.page-label {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: white;
+    color: var(--accent-blue);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: var(--shadow-sm);
+}
+
+.page-title {
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* =================================
+   Content Section
+   ================================= */
+.content-section {
+    padding: 4rem 0;
+    background: var(--bg-primary);
+}
+
+.content-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.content-block {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-smooth);
+}
+
+.content-block.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lead-text {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* =================================
+   Info Boxes & Cards
+   ================================= */
+.info-box {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+.info-box:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.info-box-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.info-box h4 {
+    margin: 0;
+    color: var(--primary-dark);
+}
+
+.highlight-box {
+    background: linear-gradient(135deg, var(--bg-accent) 0%, var(--bg-secondary) 100%);
+    padding: 2rem;
+    border-radius: 16px;
+    border-left: 4px solid var(--accent-blue);
+    margin: 2rem 0;
+}
+
+.highlight-box h3 {
+    color: var(--accent-blue);
+    margin-bottom: 1rem;
+}
+
+/* =================================
+   Sidebar
+   ================================= */
+.sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.sidebar-card {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-smooth);
+}
+
+.sidebar-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sidebar-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-dark);
+}
+
+.fact-list, .link-list {
+    list-style: none;
+}
+
+.fact-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fact-list li:last-child {
+    border-bottom: none;
+}
+
+.link-list li {
+    margin-bottom: 1rem;
+}
+
+.link-list a {
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-smooth);
+}
+
+.link-list a:hover {
+    color: var(--primary-dark);
+    padding-left: 0.5rem;
+}
+
+.link-list a::before {
+    content: '→';
+    color: var(--accent-blue);
+}
+
+/* =================================
+   Lists & Tables
+   ================================= */
+.styled-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.styled-list li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.styled-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 2rem 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.comparison-table th {
+    background: var(--primary-dark);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table tr:nth-child(even) {
+    background: var(--bg-secondary);
+}
+
+/* =================================
+   Intro Grid
+   ================================= */
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.intro-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-smooth);
+    border: 1px solid var(--border-color);
+}
+
+.intro-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.intro-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--gradient-primary);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.intro-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+}
+
+.intro-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* =================================
+   ETF Cards
+   ================================= */
+.etf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.etf-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-smooth);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.etf-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transition: var(--transition-smooth);
+}
+
+.etf-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.etf-card:hover::before {
+    transform: scaleX(1);
+}
+
+.etf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.etf-ticker {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.etf-category {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    background: var(--bg-accent);
+    color: var(--accent-blue);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.etf-name {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.etf-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.etf-stat {
+    background: var(--bg-secondary);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.etf-stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.etf-stat-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.etf-description {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.etf-highlights {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.etf-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.938rem;
+}
+
+.etf-highlights li::before {
+    content: '✓';
+    color: var(--success);
+    font-weight: bold;
+}
+
+/* =================================
+   Timeline Steps
+   ================================= */
+.steps-timeline {
+    position: relative;
+    margin: 3rem 0;
+}
+
+.timeline-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-smooth);
+}
+
+.timeline-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.step-number {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-md);
+}
+
+.step-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.step-content h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+}
+
+.step-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.step-content ul {
+    margin-top: 1rem;
+}
+
+/* =================================
+   Contact Form
+   ================================= */
+.contact-form {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.form-control {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.disclaimer-section {
+    background: var(--bg-accent);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+    border-left: 4px solid var(--accent-blue);
+}
+
+.disclaimer-section h3 {
+    color: var(--accent-blue);
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+}
+
+.disclaimer-section p {
+    color: var(--text-secondary);
+    font-size: 0.938rem;
+    line-height: 1.6;
+}
+
+/* =================================
+   Footer
+   ================================= */
+.site-footer {
+    background: var(--primary-dark);
+    color: white;
+    padding: 3rem 0 1rem;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand h3 {
+    font-family: var(--font-display);
+    color: var(--accent-blue);
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 300px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 4rem;
+}
+
+.footer-column h4 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-column a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: var(--transition-smooth);
+}
+
+.footer-column a:hover {
+    color: var(--accent-blue);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: left;
+    padding-top: 2rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+/* =================================
+   Responsive Design
+   ================================= */
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 3rem 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: white;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 2rem 0;
+        gap: 0;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-menu li {
+        padding: 1rem 0;
+    }
+    
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        position: static;
+    }
+    
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .etf-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-main {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .footer-links {
+        gap: 2rem;
+    }
+    
+    .hero {
+        padding: 6rem 1.5rem 3rem;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-primary, .btn-secondary {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.8rem; }
+    
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .nav-container {
+        padding: 1rem;
+    }
+    
+    .page-header {
+        padding: 8rem 0 3rem;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .contact-form {
+        padding: 2rem 1.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#what-are-etfs">What Are ETFs</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#popular-etfs">Popular ETFs</a></li>
+                <li><a href="#getting-started">Get Started</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero" id="home">
+        <div class="hero-background">
+            <div class="geometric-shape shape-1"></div>
+            <div class="geometric-shape shape-2"></div>
+            <div class="geometric-shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Investment Education</div>
+            <h1 class="hero-title">
+                <span class="hero-main">Build Wealth Through<br>Passive ETF Investing</span>
+            </h1>
+            <p class="hero-description">Discover the power of exchange-traded funds and learn how low-cost, diversified investing can help you achieve your financial goals.</p>
+            <div class="hero-cta">
+                <a href="#what-are-etfs" class="btn-primary">
+                    <span>Start Learning</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#popular-etfs" class="btn-secondary">Explore ETFs</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTRO SECTION -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Core Advantages</span>
+                <h2 class="section-title">Why ETF Investing Matters</h2>
+                <p class="section-description">Exchange-traded funds combine simplicity, efficiency, and accessibility to create a powerful investment vehicle for modern investors.</p>
+            </div>
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <img src="https://farside.co.uk/wp-content/uploads/2024/06/etf.png" alt="Lower Costs" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <h3>Lower Costs</h3>
+                    <p>ETFs typically have expense ratios below 0.20%, with many popular funds charging less than 0.10%. This means more of your money stays invested and working for you.</p>
+                </div>
+                <div class="intro-card">
+                    <img src="https://wallpaperbat.com/img/116425485-bitcoin-etfs-and-crypto-stocks-notch.jpg" alt="Instant Diversification" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <h3>Instant Diversification</h3>
+                    <p>Own hundreds or thousands of securities with a single share. Diversification reduces risk and provides exposure to entire markets, sectors, or strategies.</p>
+                </div>
+                <div class="intro-card">
+                    <img src="https://wallpapers.com/images/high/amazing-representation-of-investment-toum2u1x5ek5xyhl.webp" alt="Trading Flexibility" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <h3>Trading Flexibility</h3>
+                    <p>Trade throughout the day at market prices, use limit orders, and implement sophisticated strategies. ETFs combine the best features of stocks and mutual funds.</p>
+                </div>
+                <div class="intro-card">
+                    <img src="https://wallpapercave.com/wp/wp3730574.jpg" alt="Tax Efficiency" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <h3>Tax Efficiency</h3>
+                    <p>The unique structure of ETFs minimizes capital gains distributions, making them ideal for taxable accounts and long-term wealth building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT ARE ETFS SECTION -->
+    <section class="content-section" id="what-are-etfs">
+        <div class="container">
+            <header class="page-header" style="padding: 3rem 0; margin: -4rem 0 3rem 0;">
+                <span class="page-label">Education</span>
+                <h1 class="page-title">What Are ETFs?</h1>
+                <p class="page-subtitle">Understanding Exchange-Traded Funds and how they revolutionize modern investing</p>
+            </header>
+
+            <div class="content-layout">
+                <main class="main-content">
+                    <div class="content-block" data-animate>
+                        <h2>Understanding ETFs</h2>
+                        <p class="lead-text">An Exchange-Traded Fund (ETF) is an investment fund that trades on stock exchanges, much like individual stocks. ETFs hold assets such as stocks, bonds, commodities, or a combination of these, and they're designed to track the performance of a specific index or sector.</p>
+                        
+                        <p>Think of an ETF as a basket containing multiple investments. When you buy one share of an ETF, you're actually buying a small piece of all the investments held within that fund. This simple mechanism provides instant diversification and professional management at a fraction of the cost of traditional investment vehicles.</p>
+
+                        <div class="highlight-box">
+                            <h3>Key Concept</h3>
+                            <p>Unlike mutual funds which are priced once per day after markets close, ETFs trade throughout the day at market prices that fluctuate based on supply and demand. This means you can buy and sell ETF shares at any point during market hours, just like individual stocks.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-block" data-animate>
+                        <h2>How ETFs Work</h2>
+                        <p>ETFs operate through a unique creation and redemption mechanism that keeps their market price closely aligned with their underlying assets. Large institutional investors, called Authorized Participants (APs), can create or redeem large blocks of ETF shares directly with the fund provider in exchange for the underlying securities.</p>
+
+                        <p>This process happens "in-kind," meaning securities are exchanged rather than cash. When an ETF's market price trades at a premium to its net asset value (NAV), APs can create new shares by delivering the underlying securities to the fund. Conversely, when the ETF trades at a discount, APs can redeem shares for the underlying securities and sell them in the market. This arbitrage mechanism keeps ETF prices tightly aligned with their NAV.</p>
+                    </div>
+
+                    <div class="content-block" data-animate>
+                        <h2>ETFs vs. Other Investments</h2>
+                        <div style="overflow-x: auto;">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>ETFs</th>
+                                        <th>Mutual Funds</th>
+                                        <th>Individual Stocks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Trading</strong></td>
+                                        <td>Intraday (like stocks)</td>
+                                        <td>End of day only</td>
+                                        <td>Intraday</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Minimum Investment</strong></td>
+                                        <td>One share (usually $50-$500)</td>
+                                        <td>Often $1,000-$3,000</td>
+                                        <td>One share</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Expense Ratio</strong></td>
+                                        <td>Typically 0.03%-0.50%</td>
+                                        <td>Typically 0.50%-2.00%</td>
+                                        <td>N/A (trading fees only)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Diversification</strong></td>
+                                        <td>Instant across many holdings</td>
+                                        <td>Instant across many holdings</td>
+                                        <td>None (single company)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tax Efficiency</strong></td>
+                                        <td>High</td>
+                                        <td>Lower (more distributions)</td>
+                                        <td>Control your own timing</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Transparency</strong></td>
+                                        <td>Daily holdings disclosure</td>
+                                        <td>Quarterly holdings disclosure</td>
+                                        <td>Complete transparency</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="content-block" data-animate>
+                        <h2>Key Benefits of ETF Investing</h2>
+                        
+                        <div class="info-box">
+                            <div class="info-box-header">
+                                <div class="info-icon">1</div>
+                                <h4>Lower Costs</h4>
+                            </div>
+                            <p>ETFs typically have lower expense ratios than actively managed mutual funds because most track indices rather than employ teams of analysts. Many broad-market ETFs charge less than 0.10% annually, meaning you pay just $10 per year for every $10,000 invested.</p>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-box-header">
+                                <div class="info-icon">2</div>
+                                <h4>Instant Diversification</h4>
+                            </div>
+                            <p>A single ETF share can provide exposure to hundreds or thousands of securities across different companies, sectors, or countries. This diversification reduces the risk associated with individual security performance.</p>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-box-header">
+                                <div class="info-icon">3</div>
+                                <h4>Trading Flexibility</h4>
+                            </div>
+                            <p>Unlike mutual funds that trade only at day's end, ETFs trade continuously during market hours. This allows you to implement precise timing strategies, use limit orders, and respond quickly to market conditions.</p>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-box-header">
+                                <div class="info-icon">4</div>
+                                <h4>Tax Efficiency</h4>
+                            </div>
+                            <p>The creation/redemption mechanism allows ETFs to minimize capital gains distributions. In-kind transfers of securities help avoid triggering taxable events, making ETFs particularly attractive for taxable accounts.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-block" data-animate>
+                        <h2>Understanding ETF Costs</h2>
+                        <p>While ETFs are cost-effective, it's important to understand all associated expenses:</p>
+
+                        <ul class="styled-list">
+                            <li><strong>Expense Ratio:</strong> The annual fee charged by the fund, expressed as a percentage of assets. This is automatically deducted from the fund's returns and covers management, administrative, and operational costs.</li>
+                            <li><strong>Trading Commissions:</strong> Many brokers now offer commission-free ETF trading, but some still charge fees. Always verify your broker's fee structure.</li>
+                            <li><strong>Bid-Ask Spread:</strong> The difference between the buying (ask) and selling (bid) price. Highly liquid ETFs typically have narrower spreads, reducing your transaction costs.</li>
+                            <li><strong>Premium/Discount to NAV:</strong> Occasionally, an ETF's market price differs slightly from its net asset value. This is usually minimal for popular ETFs but can be larger for less liquid funds.</li>
+                        </ul>
+                    </div>
+                </main>
+
+                <aside class="sidebar">
+                    <div class="sidebar-card" data-animate>
+                        <h3>Quick Facts</h3>
+                        <ul class="fact-list">
+                            <li><strong>First ETF:</strong> Launched in 1993 (SPDR S&P 500)</li>
+                            <li><strong>Global Assets:</strong> Over $10 trillion</li>
+                            <li><strong>Number Available:</strong> 9,000+ worldwide</li>
+                            <li><strong>Average Expense Ratio:</strong> 0.16% (equity ETFs)</li>
+                            <li><strong>Daily Trading Volume:</strong> Billions of dollars</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card" data-animate>
+                        <h3>Key Takeaways</h3>
+                        <ul class="fact-list">
+                            <li>ETFs trade like stocks but provide diversified exposure</li>
+                            <li>Lower costs than traditional mutual funds</li>
+                            <li>Transparency with daily holdings disclosure</li>
+                            <li>Tax-efficient structure</li>
+                            <li>Suitable for various investment strategies</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="section" id="benefits" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Advantages</span>
+                <h2 class="section-title">Benefits of ETF Investing</h2>
+                <p class="section-description">Discover why millions of investors choose ETFs as their preferred investment vehicle</p>
+            </div>
+
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3>Cost Effectiveness</h3>
+                    <p>Lower expense ratios and commission-free trading at most brokers mean more of your money is invested, not spent on fees. The power of compounding makes even small fee differences significant over time.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Precise Exposure</h3>
+                    <p>Target specific markets, sectors, strategies, or themes with surgical precision. Whether you want broad market exposure or niche sectors, there's likely an ETF for your needs.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Portfolio Flexibility</h3>
+                    <p>Easily rebalance your portfolio, implement tactical shifts, or adjust your asset allocation as your investment goals change. ETFs make portfolio management straightforward and efficient.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Consistent Performance</h3>
+                    <p>Most index ETFs closely track their benchmarks, providing predictable returns that match market performance. No need to worry about underperforming fund managers.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Complete Transparency</h3>
+                    <p>Know exactly what you own with daily holdings disclosure. This transparency allows you to make informed decisions and avoid unintended exposures or overlaps in your portfolio.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Global Access</h3>
+                    <p>Invest in international markets, emerging economies, and foreign currencies without the complexity of opening overseas brokerage accounts or dealing with foreign exchanges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR ETFS SECTION -->
+    <section class="content-section" id="popular-etfs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Top Choices</span>
+                <h2 class="section-title">Popular ETFs to Consider</h2>
+                <p class="section-description">A selection of widely-held ETFs that form the foundation of many investment portfolios</p>
+            </div>
+
+            <div class="etf-grid">
+                <!-- SPY -->
+                <div class="etf-card">
+                    <div class="etf-header">
+                        <div class="etf-ticker">SPY</div>
+                        <div class="etf-category">US Equity</div>
+                    </div>
+                    <div class="etf-name">SPDR S&P 500 ETF Trust</div>
+                    <div class="etf-stats">
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">Expense Ratio</div>
+                            <div class="etf-stat-value">0.0945%</div>
+                        </div>
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">AUM</div>
+                            <div class="etf-stat-value">$500B+</div>
+                        </div>
+                    </div>
+                    <p class="etf-description">The first and largest ETF, tracking the S&P 500 index with 500 of the largest U.S. companies. Provides broad exposure to the U.S. stock market.</p>
+                    <ul class="etf-highlights">
+                        <li>Most liquid ETF globally</li>
+                        <li>Diversified across all sectors</li>
+                        <li>Ideal for core portfolio holdings</li>
+                    </ul>
+                </div>
+
+                <!-- VOO -->
+                <div class="etf-card">
+                    <div class="etf-header">
+                        <div class="etf-ticker">VOO</div>
+                        <div class="etf-category">US Equity</div>
+                    </div>
+                    <div class="etf-name">Vanguard S&P 500 ETF</div>
+                    <div class="etf-stats">
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">Expense Ratio</div>
+                            <div class="etf-stat-value">0.03%</div>
+                        </div>
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">AUM</div>
+                            <div class="etf-stat-value">$400B+</div>
+                        </div>
+                    </div>
+                    <p class="etf-description">Vanguard's S&P 500 tracker with one of the lowest expense ratios available. Excellent choice for cost-conscious long-term investors.</p>
+                    <ul class="etf-highlights">
+                        <li>Ultra-low costs</li>
+                        <li>Same holdings as SPY</li>
+                        <li>Perfect for buy-and-hold strategies</li>
+                    </ul>
+                </div>
+
+                <!-- VTI -->
+                <div class="etf-card">
+                    <div class="etf-header">
+                        <div class="etf-ticker">VTI</div>
+                        <div class="etf-category">US Equity</div>
+                    </div>
+                    <div class="etf-name">Vanguard Total Stock Market ETF</div>
+                    <div class="etf-stats">
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">Expense Ratio</div>
+                            <div class="etf-stat-value">0.03%</div>
+                        </div>
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">AUM</div>
+                            <div class="etf-stat-value">$350B+</div>
+                        </div>
+                    </div>
+                    <p class="etf-description">Tracks the entire U.S. stock market including small, mid, and large-cap stocks. Provides the broadest domestic equity exposure.</p>
+                    <ul class="etf-highlights">
+                        <li>4,000+ holdings</li>
+                        <li>Complete U.S. market coverage</li>
+                        <li>Includes small-cap exposure</li>
+                    </ul>
+                </div>
+
+                <!-- QQQ -->
+                <div class="etf-card">
+                    <div class="etf-header">
+                        <div class="etf-ticker">QQQ</div>
+                        <div class="etf-category">Technology</div>
+                    </div>
+                    <div class="etf-name">Invesco QQQ Trust</div>
+                    <div class="etf-stats">
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">Expense Ratio</div>
+                            <div class="etf-stat-value">0.20%</div>
+                        </div>
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">AUM</div>
+                            <div class="etf-stat-value">$250B+</div>
+                        </div>
+                    </div>
+                    <p class="etf-description">Tracks the Nasdaq-100 Index, featuring 100 of the largest non-financial companies. Heavy tech concentration with growth focus.</p>
+                    <ul class="etf-highlights">
+                        <li>Top tech companies</li>
+                        <li>Growth-oriented holdings</li>
+                        <li>Innovation leaders</li>
+                    </ul>
+                </div>
+
+                <!-- AGG -->
+                <div class="etf-card">
+                    <div class="etf-header">
+                        <div class="etf-ticker">AGG</div>
+                        <div class="etf-category">Fixed Income</div>
+                    </div>
+                    <div class="etf-name">iShares Core U.S. Aggregate Bond ETF</div>
+                    <div class="etf-stats">
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">Expense Ratio</div>
+                            <div class="etf-stat-value">0.03%</div>
+                        </div>
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">AUM</div>
+                            <div class="etf-stat-value">$100B+</div>
+                        </div>
+                    </div>
+                    <p class="etf-description">Comprehensive U.S. investment-grade bond exposure including government, corporate, and mortgage-backed securities.</p>
+                    <ul class="etf-highlights">
+                        <li>Core bond holding</li>
+                        <li>Diversified fixed income</li>
+                        <li>Portfolio stabilizer</li>
+                    </ul>
+                </div>
+
+                <!-- VEA -->
+                <div class="etf-card">
+                    <div class="etf-header">
+                        <div class="etf-ticker">VEA</div>
+                        <div class="etf-category">International</div>
+                    </div>
+                    <div class="etf-name">Vanguard FTSE Developed Markets ETF</div>
+                    <div class="etf-stats">
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">Expense Ratio</div>
+                            <div class="etf-stat-value">0.05%</div>
+                        </div>
+                        <div class="etf-stat">
+                            <div class="etf-stat-label">AUM</div>
+                            <div class="etf-stat-value">$120B+</div>
+                        </div>
+                    </div>
+                    <p class="etf-description">International developed market equities from Europe, Asia, and other regions. Excludes U.S. and emerging markets.</p>
+                    <ul class="etf-highlights">
+                        <li>Geographic diversification</li>
+                        <li>4,000+ international stocks</li>
+                        <li>Low-cost global exposure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GETTING STARTED SECTION -->
+    <section class="section" id="getting-started" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Start Investing</span>
+                <h2 class="section-title">Getting Started with ETFs</h2>
+                <p class="section-description">A step-by-step guide to beginning your ETF investment journey</p>
+            </div>
+
+            <div class="steps-timeline">
+                <div class="timeline-step" data-animate>
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Choose a Brokerage Account</h3>
+                        <p>Select a reputable online broker that offers commission-free ETF trading. Popular options include Vanguard, Fidelity, Charles Schwab, and TD Ameritrade.</p>
+                        <ul class="styled-list">
+                            <li>Look for no account minimums or low minimums</li>
+                            <li>Verify commission-free ETF trading</li>
+                            <li>Check for robust research tools and educational resources</li>
+                            <li>Ensure the platform is user-friendly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-animate>
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Define Your Investment Goals</h3>
+                        <p>Clarify what you're investing for and your time horizon. This will guide your asset allocation and ETF selection.</p>
+                        <ul class="styled-list">
+                            <li>Determine your risk tolerance</li>
+                            <li>Set specific financial goals (retirement, house, education)</li>
+                            <li>Establish your investment timeline</li>
+                            <li>Consider your current financial situation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-animate>
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Determine Your Asset Allocation</h3>
+                        <p>Decide how to divide your portfolio among different asset classes based on your goals and risk tolerance.</p>
+                        <ul class="styled-list">
+                            <li>Common starting point: Age in bonds rule (age% in bonds, rest in stocks)</li>
+                            <li>More aggressive: 80-100% stocks for long-term growth</li>
+                            <li>Moderate: 60% stocks, 40% bonds</li>
+                            <li>Conservative: 40% stocks, 60% bonds</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-animate>
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Select Your ETFs</h3>
+                        <p>Choose specific ETFs that match your asset allocation. Start simple with broad market index funds.</p>
+                        <ul class="styled-list">
+                            <li>Begin with core holdings: Total market or S&P 500 ETFs</li>
+                            <li>Add bond ETFs for stability</li>
+                            <li>Consider international exposure for diversification</li>
+                            <li>Compare expense ratios and choose the lowest-cost options</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-animate>
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Make Your First Purchase</h3>
+                        <p>Execute your first ETF trade and begin your investment journey.</p>
+                        <ul class="styled-list">
+                            <li>Start with a lump sum or set up automatic investments</li>
+                            <li>Use market orders for high-volume ETFs</li>
+                            <li>Consider limit orders for lower-volume ETFs</li>
+                            <li>Keep records of your purchases for tax purposes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-step" data-animate>
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Invest Regularly & Rebalance</h3>
+                        <p>Maintain discipline through consistent contributions and periodic rebalancing.</p>
+                        <ul class="styled-list">
+                            <li>Set up automatic monthly or bi-weekly investments</li>
+                            <li>Rebalance annually or when allocations drift 5%+</li>
+                            <li>Reinvest dividends for compound growth</li>
+                            <li>Review and adjust strategy as life circumstances change</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 3rem;">
+                <h3>Important Tips for Success</h3>
+                <ul class="styled-list">
+                    <li><strong>Start early:</strong> Time in the market beats timing the market. The power of compounding rewards those who begin investing early.</li>
+                    <li><strong>Stay disciplined:</strong> Stick to your plan during market volatility. Emotional decisions often lead to poor outcomes.</li>
+                    <li><strong>Keep costs low:</strong> Every dollar saved in fees is a dollar that compounds over time. Focus on low-cost index ETFs.</li>
+                    <li><strong>Diversify broadly:</strong> Don't put all your eggs in one basket. Spread investments across different asset classes and geographies.</li>
+                    <li><strong>Think long-term:</strong> Ignore short-term market noise and focus on your long-term goals. Successful investing is boring.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="content-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-description">Have questions about ETF investing? We're here to help guide your investment education journey.</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="contact-form">
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" class="form-control" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">
+                            <span>Send Message</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="disclaimer-section">
+                    <h3>Important Disclaimer</h3>
+                    <p>ETF Investor Hub provides educational content only and does not offer personalized financial advice. The information on this website is for general educational purposes and should not be considered as investment recommendations. Always consult with a qualified financial advisor before making investment decisions. Past performance does not guarantee future results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h3>ETF Investor Hub</h3>
+                    <p>Educational resources for passive investment strategies</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Learn</h4>
+                        <ul>
+                            <li><a href="#what-are-etfs">What Are ETFs</a></li>
+                            <li><a href="#benefits">Benefits</a></li>
+                            <li><a href="#popular-etfs">Popular ETFs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#getting-started">Getting Started</a></li>
+                            <li><a href="#contact">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ETF Investor Hub.</p>
+                <p>ETF Investor Hub provides educational content only and does not offer personalized financial advice. The information on this website is for general educational purposes and should not be considered as investment recommendations. Always consult with a qualified financial advisor before making investment decisions. Past performance does not guarantee future results.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+// Mobile Navigation
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+        
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+    }
+});
+
+// Scroll Animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+document.addEventListener('DOMContentLoaded', function() {
+    const animatedElements = document.querySelectorAll('[data-animate]');
+    animatedElements.forEach(el => observer.observe(el));
+});
+
+// Navbar scroll effect
+let lastScroll = 0;
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    const currentScroll = window.pageYOffset;
+    
+    if (!navbar) return;
+    
+    if (currentScroll > 100) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    
+    lastScroll = currentScroll;
+});
+
+// Update active nav link on scroll
+window.addEventListener('scroll', function() {
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= (sectionTop - 200)) {
+            current = section.getAttribute('id');
+        }
+    });
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+        }
+    });
+});
+
+// Smooth scrolling for anchor links
+document.addEventListener('DOMContentLoaded', function() {
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    
+    anchorLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            
+            if (href === '#' || href.startsWith('#!') || href.startsWith('javascript:')) {
+                return;
+            }
+            
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+    </script>
+</body>
+</html>
